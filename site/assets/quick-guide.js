@@ -60,9 +60,16 @@
     targets.forEach(el=>{el.style.setProperty('outline','3px solid #d25b24','important');el.style.outlineOffset='2px';el.addEventListener(el.tagName==='SELECT'?'change':'click',event,true);});
     clean=()=>{for(const v of views){v.removeEventListener("scroll",position,true);v.removeEventListener("resize",position);}targets.forEach((el,i)=>{el.style.outline=prev[i][0];el.style.outlineOffset=prev[i][1];el.removeEventListener(el.tagName==='SELECT'?'change':'click',event,true);});};
   }
-  function start(){clearTimeout(timer);active=true;step=0;panel.hidden=false;panel.querySelector('button').textContent='Skip';paint();}
+  const seenKey = 'atlas-cem-guide-seen';
+  function hasSeenGuide() {
+    try { return localStorage.getItem(seenKey) === '1'; }
+    catch { return false; }
+  }
+  function start(){
+    try { localStorage.setItem(seenKey, '1'); } catch {}
+    clearTimeout(timer);active=true;step=0;panel.hidden=false;panel.querySelector('button').textContent='Skip';paint();}
   panel.querySelector('button').onclick=finish;
   document.getElementById('tour-launch').onclick=start;
   window.addEventListener('hashchange',()=>{if(active && location.hash!=='#cem')finish();});
-  timer=setTimeout(()=>{if(!document.getElementById('home').hidden)start();},1000);
+  timer=setTimeout(()=>{if(!hasSeenGuide() && !document.getElementById('home').hidden)start();},1000);
 })();
