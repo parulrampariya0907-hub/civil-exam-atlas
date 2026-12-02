@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://civil-exam-atlas.vercel.app/sitemap.xml
