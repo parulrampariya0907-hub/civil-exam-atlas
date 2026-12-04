@@ -131,7 +131,7 @@
         const base = level + 3.6 * Math.sin(x * .009 - time * .58 + layer * .43)
           + 1.5 * Math.cos(x * .019 + time * .32 + layer * .22);
         const vertical = (base - height * .5) / (height * .26);
-        const displaced = base + pressure * 16 * Math.tanh(vertical * 1.75)
+        const displaced = base + pressure * 23 * Math.tanh(vertical * 1.75)
           * Math.exp(-vertical * vertical * .32);
         if (x === 0) edge.moveTo(x, displaced);
         else edge.lineTo(x, displaced);

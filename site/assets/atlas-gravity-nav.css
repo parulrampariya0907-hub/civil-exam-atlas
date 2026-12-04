@@ -343,43 +343,10 @@ html:has(#atlas-earth) body #atlas-creator-credit:not([hidden]) {
   visibility:visible !important;
 }
 
-/* Diamond bevel: the mask keeps the entire treatment within the existing rim. */
-@media screen {
-  @supports (mask-composite: exclude) {
-    .topic:has(> .topic-meta > .tier:is(.imp,.most)) {
-      position: relative;
-    }
 
-    .topic:has(> .topic-meta > .tier:is(.imp,.most))::after {
-      --diamond-specular: #faffffec;
-      --diamond-blue: #779cb882;
-      --diamond-lilac: #a59cc47a;
-      --diamond-shadow: #34567252;
-      content: "";
-      position: absolute;
-      inset: 0;
-      box-sizing: border-box;
-      border-radius: inherit;
-      padding: 1.5px;
-      pointer-events: none;
-      background:
-        conic-gradient(from 26deg at 50% 50%, transparent 0deg 66deg,
-          var(--diamond-lilac) 68deg 81deg, transparent 83deg 153deg,
-          var(--diamond-blue) 156deg 173deg, transparent 176deg 252deg,
-          var(--diamond-blue) 255deg 277deg, transparent 280deg 360deg),
-        linear-gradient(132deg, var(--diamond-specular), var(--diamond-blue) 16%,
-          transparent 33% 61%, var(--diamond-lilac) 77%, var(--diamond-specular)),
-        linear-gradient(0deg, var(--diamond-shadow), transparent 33% 74%,
-          var(--diamond-specular));
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-    }
-
-    html[data-theme="dark"] .topic:has(> .topic-meta > .tier:is(.imp,.most))::after {
-      --diamond-specular: #e0f4ffb8;
-      --diamond-blue: #89c9f288;
-      --diamond-lilac: #bfb1e586;
-      --diamond-shadow: #080f204e;
-    }
-  }
-}
+:root { --atlas-nav-height: 48px; }
+#atlas-navigation > nav { max-width:none !important; width:100% !important; }
+#atlas-navigation #atlas-stratiform { height:43px; }
+@media(max-width:700px){ :root { --atlas-nav-height:44px; } }
+html[data-theme="dark"] .mobile-links a { color:#d7eeff !important; }
+html[data-theme="light"] .mobile-links a { color:#234c6c !important; }
