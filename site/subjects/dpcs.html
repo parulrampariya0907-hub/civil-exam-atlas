@@ -582,7 +582,7 @@ html .chapter-nav{display:grid!important;grid-auto-flow:column!important;grid-au
     controls.freq.setAttribute("aria-pressed", String(state.frequent));
     $("span", controls.order).textContent = state.bookOrder ? "Book order" : "Priority order";
     controls.order.setAttribute("aria-label", state.bookOrder ? "Use priority order" : "Use book topic order");
-    $("#reset").hidden = !(state.chapter || state.priority !== "all" || state.frequent || !state.bookOrder || term || mark || kind);
+    $("#reset").hidden = !(state.priority !== "all" || state.frequent || term || mark || kind);
   }
   for(const row of rows){const btn=$(".q-toggle",row.el);if(btn)btn.addEventListener("click",()=>{row.expanded=!row.expanded;render();});}
   function chooseChapter(ch) {
@@ -591,7 +591,7 @@ html .chapter-nav{display:grid!important;grid-auto-flow:column!important;grid-au
     if ($("#browse").getBoundingClientRect().top < 0) $("#browse").scrollIntoView({block:"start"});
   }
   function clear() {
-    state.chapter = 0; state.priority = "all"; state.frequent = false; state.bookOrder = true;
+    state.priority = "all"; state.frequent = false;
     controls.search.value = ""; controls.marks.value = ""; controls.kind.value = "";
     render();
   }
