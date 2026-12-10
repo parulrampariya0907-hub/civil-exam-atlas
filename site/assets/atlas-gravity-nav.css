@@ -409,3 +409,250 @@ html[data-theme]:has(#atlas-earth) body nav.chapter-nav .chap-tab[aria-current="
   color: #f2f8ff !important;
   border-color: #7699b8 !important;
 }
+
+/* Copper Dusk uses warm neutrals for reading surfaces and keeps status colors distinct. */
+html[data-theme]:has(#atlas-earth) {
+  --copper-page: #f4e7e1;
+  --copper-surface: #fff8f3ec;
+  --copper-card: #fbf1edef;
+  --copper-active: #793f37;
+  --copper-badge: #f2d5c8;
+  --copper-badge-ink: #64352e;
+  --atlas-ink: #35242b;
+  --atlas-muted: #654d54;
+  --atlas-link: #803d33;
+  --atlas-glass: #fff9f5ed;
+  --atlas-chip: #f9ede7;
+  --atlas-modal: #fff6f0;
+  --atlas-dialog-solid: #fff6f0;
+  --atlas-credit-fill: #fff5ef;
+  --atlas-rim: #b68b80;
+  --atlas-scrim: #41262f66;
+  background: var(--copper-page) !important;
+}
+html[data-theme="dark"]:has(#atlas-earth) {
+  --copper-page: #291b23;
+  --copper-surface: #34232ded;
+  --copper-card: #3b2832ed;
+  --copper-active: #845246;
+  --copper-badge: #e2b8a7;
+  --copper-badge-ink: #3c252d;
+  --atlas-ink: #fff3ef;
+  --atlas-muted: #e0c8c6;
+  --atlas-link: #ffcfb9;
+  --atlas-glass: #302029f5;
+  --atlas-chip: #432d36;
+  --atlas-modal: #30212a;
+  --atlas-dialog-solid: #30212a;
+  --atlas-credit-fill: #432d36;
+  --atlas-rim: #805e66;
+  --atlas-scrim: #1a1018a0;
+}
+html[data-theme]:has(#atlas-earth) body {
+  color: var(--atlas-ink) !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(.hero,.controls,.topic,.choices a,.top) {
+  background: var(--copper-card) !important;
+  color: var(--atlas-ink) !important;
+  border-color: var(--atlas-rim) !important;
+  box-shadow: inset 0 1px 0 #fff2, 0 6px 24px #26101816 !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(.choices a:hover,.choices a:focus-visible,.hero) {
+  background: var(--copper-surface) !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(.hero-copy,#home,.topic,.chapter-head)
+  :is(h1,h2,h3,h4,.eyebrow,.hero-sub,.ch-info,.slide-number,.mark-summary,.frequency,.frequency small,.topic-meta,.steps,.qline),
+html[data-theme]:has(#atlas-earth) body #home .choices a :is(em,small,strong),
+html[data-theme]:has(#atlas-earth) body #home > :is(small,p) {
+  color: var(--atlas-ink) !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(.topic,.hero,#home,.source-body) a:not(.mark),
+html[data-theme]:has(#atlas-earth) body .mobile-links a,
+html[data-theme]:has(#atlas-earth) body .atlas-info-nav a,
+html[data-theme]:has(#atlas-earth) body #atlas-histogram .hist-proof a {
+  color: var(--atlas-link) !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(.chap-tab[aria-current="true"],.filter[aria-pressed="true"],.order[aria-pressed="true"]) {
+  background: var(--copper-active) !important;
+  border-color: var(--atlas-rim) !important;
+  color: #fff8f5 !important;
+}
+html[data-theme]:has(#atlas-earth) body nav.chapter-nav .chap-tab[data-ch] .tab-icon,
+html[data-theme]:has(#atlas-earth) body .chapter-head .ch-num {
+  background: var(--copper-badge) !important;
+  color: var(--copper-badge-ink) !important;
+  border-color: var(--atlas-rim) !important;
+}
+html[data-theme]:has(#atlas-earth) body nav.chapter-nav .chap-tab[aria-current="true"] .tab-icon {
+  background: #502c32 !important;
+  color: #fff5ef !important;
+  border-color: #d4a095 !important;
+}
+html[data-theme]:has(#atlas-earth) body .chapter-nav .chap-tab[aria-current="true"] .ct { color: #fff8f5 !important; }
+html[data-theme]:has(#atlas-earth) body :is(#search,.search input,.search .icon,#reset,#reset2,.hist-close,#close-source) {
+  color: var(--atlas-ink) !important;
+}
+html[data-theme]:has(#atlas-earth) body :is(#reset,#reset2) {
+  background: var(--atlas-chip) !important;
+  border-color: var(--atlas-rim) !important;
+}
+html[data-theme]:has(#atlas-earth) body #atlas-histogram .hist-row {
+  background: var(--copper-card) !important;
+  border-color: var(--atlas-rim) !important;
+}
+html[data-theme]:has(#atlas-earth) body #atlas-histogram .hist-row:nth-child(even) {
+  background: var(--copper-surface) !important;
+}
+html[data-theme]:has(#atlas-earth) #atlas-navigation {
+  --rail-text: var(--atlas-ink);
+  --rail-rim: var(--atlas-rim);
+  --rail-fill: var(--copper-surface);
+  --tool-rim: var(--atlas-rim);
+  --tool-fill: var(--atlas-chip);
+}
+html[data-theme]:has(#atlas-earth) #atlas-navigation .atlas-nav-subject:not([aria-current]) {
+  color: var(--atlas-muted) !important;
+  opacity: 1;
+}
+html[data-theme]:has(#atlas-earth) :is(#atlas-navigation,.atlas-home-mode) #atlas-stratiform {
+  --edge-front: #bb83736f;
+  --edge-side: #a66a5a9a;
+  --edge-light: #efd7c8;
+}
+html[data-theme]:has(#atlas-earth) :is(#atlas-navigation,.atlas-home-mode) #atlas-stratiform .slab-face {
+  background: linear-gradient(125deg,#f5d0bb8f,#b47d6c70);
+  border-color: #c28d79;
+  box-shadow: inset 0 -1px 1px #783f3855;
+}
+html[data-theme]:has(#atlas-earth) :is(a,button,input,select):focus-visible {
+  outline-color: var(--atlas-link);
+}
+@media (max-width: 380px) {
+  #atlas-navigation .atlas-nav-subject { font-size: 9.5px; padding-inline: 0 !important; }
+}
+
+/* Fade is limited to the clipping edge. It never intercepts input or paints over a dialog. */
+@media screen {
+  html:has(#atlas-earth):not(:has(dialog[open])) body::after,
+  html:has(#atlas-earth):not(:has(dialog[open])) body::before {
+    content: '';
+    position: fixed;
+    inset-inline: 0;
+    height: 22px;
+    z-index: 80;
+    pointer-events: none;
+  }
+  html:has(#atlas-earth) body::before {
+    top: 0;
+    background: linear-gradient(var(--copper-page),transparent);
+    opacity: var(--atlas-edge-top,0);
+  }
+  html:has(#atlas-earth) body::after {
+    bottom: 0;
+    background: linear-gradient(transparent,var(--copper-page));
+    opacity: var(--atlas-edge-bottom,0);
+  }
+  html[data-atlas-nav-ready]:has(#home[hidden]) body::before,
+  html.atlas-standalone[data-atlas-nav-ready] body::before {
+    top: var(--atlas-nav-height);
+  }
+}
+
+/* Set surfaces explicitly where the previous palette used higher-specificity rules. */
+html[data-theme]:has(#atlas-earth) body :is(.topic section.exam,.topic section.prep,.topic .book-box,.chapter-head,.chapter-nav .chap-tab,.source-body .source-link,.source-body .session-links a) {
+  background: var(--atlas-glass) !important;
+  color: var(--atlas-ink) !important;
+  border-color: var(--atlas-rim) !important;
+}
+html[data-theme]:has(#atlas-earth) body .chapter-nav .chap-tab[aria-current="true"] {
+  background: var(--copper-active) !important;
+  color: #fff8f5 !important;
+}
+html[data-theme]:has(#atlas-earth) body .hero #course em {
+  color: var(--atlas-link) !important;
+  -webkit-text-fill-color: var(--atlas-link) !important;
+  background: none !important;
+}
+html[data-theme]:has(#atlas-earth) body .topic .frequency .bars i {
+  background: var(--atlas-rim) !important;
+}
+html[data-theme]:has(#atlas-earth) body .topic .frequency .bars i.hit {
+  background: var(--atlas-link) !important;
+}
+
+/* Translucent outer shells reveal the canvas lens; reading panels keep their own fill. */
+html[data-theme]:has(#atlas-earth) {
+  --glass-shell: #fff5eed0;
+  --glass-rim: #a06d62a3;
+  --glass-highlight: #fffdf6df;
+  --glass-reflection: #ffffff68;
+  --glass-lower-edge: #a36b6247;
+}
+html[data-theme="dark"]:has(#atlas-earth) {
+  --glass-shell: #37252ec9;
+  --glass-rim: #bd897b8e;
+  --glass-highlight: #ffd3bf82;
+  --glass-reflection: #ffcdbc26;
+  --glass-lower-edge: #180b146e;
+}
+html[data-theme]:has(#atlas-earth) body :is(.topic,.hero,#home .choices a) {
+  background:
+    radial-gradient(ellipse at 14% 0%,var(--glass-reflection),transparent 48%),
+    linear-gradient(180deg,var(--glass-reflection),transparent 16px),
+    var(--glass-shell) !important;
+  border-color: var(--glass-rim) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -2px 7px var(--glass-lower-edge),
+    0 8px 23px #26101821 !important;
+}
+@media print {
+  html[data-theme]:has(#atlas-earth) body :is(.topic,.hero,#home .choices a) {
+    background: white !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Let the refracted background show through both layers of study cards. */
+html[data-theme]:has(#atlas-earth) {
+  --glass-shell: #fff5ee52;
+  --glass-reflection: #ffffff4c;
+  --reading-glass: #fffaf536;
+}
+html[data-theme="dark"]:has(#atlas-earth) {
+  --glass-shell: #37252e55;
+  --glass-reflection: #ffcdbc23;
+  --reading-glass: #2819244d;
+}
+@media screen {
+  html[data-theme]:has(#atlas-earth) body .topic :is(section.exam,section.prep,.book-box,.related) {
+    background: var(--reading-glass) !important;
+    border-color: var(--glass-rim) !important;
+  }
+  html[data-theme]:has(#atlas-earth) body .topic :is(.related .q-list,.question[data-related="1"]) {
+    background: transparent !important;
+    border-color: var(--glass-rim) !important;
+  }
+  html[data-theme]:has(#atlas-earth) body .topic :is(.related summary,.related > p,.related .question p,.question small,.book-box strong,.book-box li div,.steps li) {
+    color: var(--atlas-ink) !important;
+  }
+  html[data-theme]:has(#atlas-earth) body .topic .related summary {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Keep only a fine edge highlight so the refraction provides the glass effect. */
+html[data-theme]:has(#atlas-earth) {
+  --glass-reflection: #ffffff16;
+  --glass-highlight: #ffffff4d;
+  --glass-lower-edge: #a36b621c;
+}
+html[data-theme="dark"]:has(#atlas-earth) {
+  --glass-reflection: #ffcdbc0c;
+  --glass-highlight: #ffd3bf35;
+  --glass-lower-edge: #180b1429;
+}
+html[data-theme]:has(#atlas-earth) body :is(.topic,.hero,#home .choices a) {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-lower-edge) !important;
+}

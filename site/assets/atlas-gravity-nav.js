@@ -1,4 +1,24 @@
 (() => {
+  const root = document.documentElement;
+  let pending = false;
+  function updateEdges() {
+    pending = false;
+    const scroller = document.scrollingElement;
+    const remaining = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    root.style.setProperty('--atlas-edge-top', String(Math.max(0, Math.min(1, scroller.scrollTop / 28))));
+    root.style.setProperty('--atlas-edge-bottom', String(Math.max(0, Math.min(1, remaining / 28))));
+  }
+  function scheduleEdges() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(updateEdges);
+  }
+  addEventListener('scroll', scheduleEdges, { passive: true });
+  addEventListener('resize', scheduleEdges, { passive: true });
+  new ResizeObserver(scheduleEdges).observe(document.body);
+  scheduleEdges();
+})();
+(() => {
   'use strict';
 
   const header = document.getElementById('atlas-navigation');
@@ -86,8 +106,8 @@
   }
 
   const strata = {
-    light: ['#dfeef7', '#c9dfef', '#b6cedf', '#bdd4e6'],
-    dark: ['#1d3046', '#29425a', '#344f68', '#324c65'],
+    light: ['#f9e8df', '#eacfc2', '#e3bcae', '#d3a498'],
+    dark: ['#3a2630', '#503640', '#62434a', '#583a43'],
   };
 
   let field = 0;
@@ -118,9 +138,9 @@
     const reflection = context.createLinearGradient(
       center - radius, 0, center + radius, 0,
     );
-    reflection.addColorStop(0, dark ? '#b7d9ff19' : '#46698729');
-    reflection.addColorStop(.5, dark ? '#dbeeffc0' : '#f9fdfff2');
-    reflection.addColorStop(1, dark ? '#b7d9ff19' : '#46698729');
+    reflection.addColorStop(0, dark ? '#fac5b51d' : '#945e542f');
+    reflection.addColorStop(.5, dark ? '#ffe2d2b8' : '#fff5ebed');
+    reflection.addColorStop(1, dark ? '#fac5b51d' : '#945e542f');
 
     for (let layer = 0; layer < palette.length; layer++) {
       const level = (layer + 1) * levelGap;
@@ -146,7 +166,7 @@
       context.globalAlpha = 1;
 
       context.lineWidth = field > .15 ? .9 : .55;
-      context.strokeStyle = field > .15 ? reflection : dark ? '#b7d9ff38' : '#46698729';
+      context.strokeStyle = field > .15 ? reflection : dark ? '#fac5b53d' : '#945e542f';
       context.stroke(edge);
     }
   }

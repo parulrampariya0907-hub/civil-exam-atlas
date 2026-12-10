@@ -1,8 +1,8 @@
 (() => {
 'use strict';
 const colors = [
-    ['#f2f8fc','#e3eff8','#d8e6f0','#bcd2e4','#94b6d1','#edf8ff','#7c9fbc','#a9c3d7','#a7cce0','#668cab','#547796','#f1fbff'],
-    ['#121a26','#1b2a3d','#25374c','#425b79','#587397','#3b5973','#6889a7','#485f82','#587e9c','#365879','#90adcc','#405b79']
+    ['#fff8f2','#f3e7e1','#ead7d0','#dfbfb3','#c99080','#f7e4d9','#b87a71','#e5bcaf','#d3a49b','#b98078','#a36b60','#fff8f0'],
+    ['#21151e','#2a1b24','#36242e','#553944','#67434b','#503740','#75514f','#573d46','#63454b','#52333d','#a47a77','#53363e']
   ];
 const sin = Math.sin;
 const cos = Math.cos;
@@ -111,10 +111,10 @@ function drawRefraction(w,h,ratio) {
     lens.save();
     lens.beginPath();
     const isBadge = card.classList.contains('tier');
-    lens.roundRect(rect.x,rect.y,rect.width,rect.height,Math.min(isBadge ? 7 : 18,rect.height/2));
+    lens.roundRect(rect.x,rect.y,rect.width,rect.height,Math.min(isBadge ? 7 : 16, rect.height / 2));
     lens.clip();
 
-    const rim = Math.min(24, rect.height / 3, rect.width / 3);
+    const rim = Math.min(34, rect.height / 3, rect.width / 3);
     const strength = isBadge ? .32 : 1;
     for (let y = top; y < bottom; y += 4) {
       const edgeY = Math.max(0, 1 - Math.min(y + 2 - rect.top, rect.bottom - y - 2) / rim);
@@ -123,8 +123,8 @@ function drawRefraction(w,h,ratio) {
         const middleEnd = Math.floor(rect.right - rim);
         const span = Math.min(right - x, x >= rect.left + rim && x < middleEnd ? middleEnd - x : 4);
         if (edgeX || edgeY) {
-          const sampleY = y + strength * (14 * edgeY ** 2 * (y < rect.y + rect.height / 2 ? 1 : -1) + 8 * edgeX ** 2);
-          const sampleX = x + strength * 11 * edgeX ** 2 * (x < rect.x + rect.width / 2 ? 1 : -1);
+          const sampleY = y + strength * (23 * edgeY ** 2 * (y < rect.y + rect.height / 2 ? 1 : -1) + 11 * edgeX ** 2);
+          const sampleX = x + strength * 19 * edgeX ** 2 * (x < rect.x + rect.width / 2 ? 1 : -1);
           const strip = Math.min(4,bottom-y);
           const sx = Math.max(0, Math.min(w-span,sampleX));
           const sy = Math.max(0, Math.min(h-strip,sampleY));
